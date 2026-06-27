@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PORTFOLIO — AIGC Works</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;
+  --bg-alt:#0f0f0f;
+  --bg-card:#111;
+  --neon-pink:#FF2E93;
+  --neon-cyan:#00F0FF;
+  --text:#e0e0e0;
+  --text-dim:#7a7a7a;
+}
+html{overflow:hidden}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  line-height:1.7;overflow-y:scroll;height:100vh;
+  scroll-snap-type:y mandatory;
+}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{
+  min-height:100vh;
+  display:flex;align-items:center;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  padding:80px 0;
+}
+
+.section-label{
+  font-family:"Courier New",monospace;
+  font-size:0.78rem;letter-spacing:4px;
+  color:var(--neon-cyan);
+  text-align:center;text-transform:uppercase;
+  margin-bottom:12px;
+}
+h2{
+  font-size:2.2rem;text-align:center;margin-bottom:12px;
+  font-weight:700;letter-spacing:2px;
+}
+h2 em{font-style:normal;color:var(--neon-cyan)}
+.section-sub{
+  text-align:center;color:var(--text-dim);font-size:0.92rem;
+  margin-bottom:60px;letter-spacing:0.5px;
+}
+
+/* ══════ HEADER ══════ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:14px 0;
+  background:rgba(10,10,10,0.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,46,147,0.08);
+}
+header .container{display:flex;align-items:center;justify-content:space-between}
+.logo{
+  font-family:"Courier New",monospace;
+  font-size:1.25rem;font-weight:700;
+  color:var(--neon-cyan);
+  text-shadow:0 0 18px rgba(0,240,255,0.35);
+  letter-spacing:2px;
+  text-decoration:none;
+}
+.logo .pink{color:var(--neon-pink)}
+nav{display:flex;gap:28px}
+nav a{
+  color:var(--text-dim);text-decoration:none;
+  font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;
+  transition:color .3s,text-shadow .3s;
+}
+nav a:hover,nav a.active{
+  color:var(--neon-cyan);
+  text-shadow:0 0 10px rgba(0,240,255,0.5);
+}
+
+/* ══════ HERO ══════ */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:120px 0 80px;
+}
+.hero::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:
+    radial-gradient(ellipse at 25% 15%,rgba(255,46,147,0.07) 0%,transparent 55%),
+    radial-gradient(ellipse at 75% 70%,rgba(0,240,255,0.05) 0%,transparent 55%);
+  pointer-events:none;
+}
+.hero-grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,46,147,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,46,147,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{text-align:center;position:relative;z-index:1}
+
+.glitch-wrap{
+  position:relative;display:inline-block;
+  margin-bottom:8px;
+}
+.glitch{
+  font-family:"Courier New",monospace;
+  font-size:clamp(2.4rem,5.5vw,4.2rem);
+  font-weight:900;letter-spacing:5px;
+  color:var(--neon-cyan);
+  text-shadow:0 0 40px rgba(0,240,255,0.5);
+  position:relative;
+  animation:glitch-skew .35s ease-in-out infinite alternate-reverse;
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;top:0;left:0;width:100%;height:100%;
+}
+.glitch::before{
+  left:2px;text-shadow:-2px 0 var(--neon-pink);
+  clip:rect(24px,550px,44px,0);
+  animation:g1 5s linear infinite alternate-reverse;
+}
+.glitch::after{
+  left:-2px;text-shadow:2px 0 var(--neon-cyan);
+  clip:rect(65px,550px,90px,0);
+  animation:g2 4s linear infinite alternate-reverse;
+}
+@keyframes g1{
+  0%{clip:rect(12px,9999px,36px,0)}
+  20%{clip:rect(55px,9999px,78px,0)}
+  40%{clip:rect(8px,9999px,28px,0)}
+  60%{clip:rect(72px,9999px,96px,0)}
+  80%{clip:rect(28px,9999px,52px,0)}
+  100%{clip:rect(48px,9999px,70px,0)}
+}
+@keyframes g2{
+  0%{clip:rect(58px,9999px,82px,0)}
+  20%{clip:rect(18px,9999px,38px,0)}
+  40%{clip:rect(68px,9999px,92px,0)}
+  60%{clip:rect(22px,9999px,44px,0)}
+  80%{clip:rect(78px,9999px,102px,0)}
+  100%{clip:rect(4px,9999px,22px,0)}
+}
+@keyframes glitch-skew{
+  0%{transform:skew(0.8deg)}
+  100%{transform:skew(-0.8deg)}
+}
+.hero-subtitle{
+  color:var(--neon-pink);
+  font-size:1rem;letter-spacing:5px;
+  text-transform:uppercase;margin-top:4px;
+}
+
+.typewriter-box{
+  margin-top:28px;display:flex;justify-content:center;align-items:center;gap:6px;
+}
+.tw-cursor{
+  font-family:"Courier New",monospace;font-size:1.05rem;
+  color:var(--text-dim);border-right:2px solid var(--neon-cyan);
+  white-space:nowrap;overflow:hidden;
+  animation:tw 3.5s steps(32) 1s forwards,cursorBlink .7s step-end infinite;
+  max-width:0;
+}
+@keyframes tw{from{max-width:0}to{max-width:34ch}}
+@keyframes cursorBlink{0%,100%{border-color:transparent}50%{border-color:var(--neon-cyan)}}
+
+.hero-cta{margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{
+  padding:14px 38px;font-size:0.9rem;letter-spacing:2px;
+  cursor:pointer;text-decoration:none;font-family:inherit;
+  text-transform:uppercase;transition:all .35s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--neon-pink),#c02660);
+  color:#fff;border:none;
+  box-shadow:0 0 28px rgba(255,46,147,0.4);
+}
+.btn-primary:hover{
+  box-shadow:0 0 50px rgba(255,46,147,0.7);
+  transform:translateY(-3px);
+}
+.btn-outline{
+  background:transparent;color:var(--neon-cyan);
+  border:1px solid var(--neon-cyan);
+  box-shadow:0 0 14px rgba(0,240,255,0.15),inset 0 0 14px rgba(0,240,255,0.04);
+}
+.btn-outline:hover{
+  box-shadow:0 0 34px rgba(0,240,255,0.45),inset 0 0 34px rgba(0,240,255,0.08);
+  background:rgba(0,240,255,0.04);
+  transform:translateY(-3px);
+}
+
+/* ══════ ABOUT ══════ */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+}
+.about-visual{
+  position:relative;display:flex;justify-content:center;
+}
+.avatar-ring{
+  width:220px;height:220px;border-radius:50%;
+  padding:3px;
+  background:linear-gradient(135deg,var(--neon-pink),var(--neon-cyan));
+  box-shadow:0 0 50px rgba(255,46,147,0.2),0 0 70px rgba(0,240,255,0.1);
+  animation:ring-pulse 3s ease-in-out infinite;
+}
+@keyframes ring-pulse{
+  0%,100%{box-shadow:0 0 50px rgba(255,46,147,0.2),0 0 70px rgba(0,240,255,0.1)}
+  50%{box-shadow:0 0 70px rgba(255,46,147,0.35),0 0 90px rgba(0,240,255,0.2)}
+}
+.avatar-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:var(--bg-alt);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;
+}
+.about-text h3{
+  font-size:1.45rem;margin-bottom:18px;
+}
+.about-text h3 .cyan{color:var(--neon-cyan)}
+.about-text p{
+  color:var(--text-dim);margin-bottom:14px;line-height:1.9;
+}
+.about-stats{display:flex;gap:40px;margin-top:28px}
+.stat-item{text-align:center}
+.stat-num{
+  font-family:"Courier New",monospace;
+  font-size:2rem;color:var(--neon-pink);
+  text-shadow:0 0 18px rgba(255,46,147,0.4);
+}
+.stat-label{font-size:0.8rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px}
+
+/* ══════ TECH ══════ */
+.tech-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;
+}
+.tech-card{
+  background:var(--bg-card);
+  border:1px solid rgba(255,255,255,0.04);
+  padding:36px 28px;transition:all .4s;
+  position:relative;overflow:hidden;
+}
+.tech-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--neon-cyan),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.tech-card:hover::before{opacity:1}
+.tech-card:hover{
+  border-color:rgba(0,240,255,0.15);
+  box-shadow:0 0 45px rgba(0,240,255,0.07),inset 0 0 45px rgba(0,240,255,0.02);
+  transform:translateY(-4px);
+}
+.tech-icon{font-size:2.2rem;margin-bottom:18px}
+.tech-card h4{font-size:1.1rem;margin-bottom:8px;color:var(--neon-cyan)}
+.tech-card p{color:var(--text-dim);font-size:0.88rem;line-height:1.7}
+.tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tech-tag{
+  font-family:"Courier New",monospace;font-size:0.72rem;
+  padding:4px 12px;border:1px solid rgba(255,46,147,0.25);
+  color:var(--neon-pink);transition:all .3s;
+}
+.tech-tag:hover{
+  background:rgba(255,46,147,0.1);
+  box-shadow:0 0 14px rgba(255,46,147,0.3);
+}
+
+/* ══════ WORKFLOW ══════ */
+.workflow-row{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  position:relative;padding:20px 0;
+}
+.workflow-row::before{
+  content:'';position:absolute;top:32px;left:5%;right:5%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon-pink),var(--neon-cyan),var(--neon-pink),transparent);
+  z-index:0;
+}
+.wf-step{
+  flex:1;min-width:130px;max-width:185px;
+  text-align:center;position:relative;z-index:1;
+  padding:0 8px;
+}
+.wf-dot{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--neon-cyan);
+  box-shadow:0 0 14px rgba(0,240,255,0.4);
+  margin:0 auto 18px;transition:all .35s;
+}
+.wf-step:hover .wf-dot{
+  background:var(--neon-cyan);
+  box-shadow:0 0 28px rgba(0,240,255,0.7);
+}
+.wf-step h5{font-size:0.85rem;color:var(--neon-cyan);margin-bottom:6px}
+.wf-step p{font-size:0.75rem;color:var(--text-dim);line-height:1.5}
+
+/* ══════ PROJECTS ══════ */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(350px,1fr));
+  gap:28px;
+}
+.project-card{
+  background:var(--bg-card);
+  border:1px solid rgba(255,46,147,0.06);
+  overflow:hidden;transition:all .45s;
+  cursor:pointer;position:relative;
+}
+.project-card::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(135deg,var(--neon-pink),var(--neon-cyan));
+  opacity:0;transition:opacity .45s;
+}
+.project-card:hover::before{opacity:1}
+.project-card:hover{
+  transform:translateY(-8px);
+  border-color:transparent;
+  box-shadow:
+    0 0 28px rgba(255,46,147,0.25),
+    0 0 56px rgba(0,240,255,0.15),
+    0 0 84px rgba(255,46,147,0.08);
+}
+.project-thumb{
+  height:200px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;overflow:hidden;
+  background:var(--bg-alt);
+}
+.project-thumb::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:60%;
+  background:linear-gradient(to top,var(--bg-card),transparent);
+  z-index:1;
+}
+.project-thumb .emoji{position:relative;z-index:0}
+.project-info{padding:24px;position:relative;z-index:2}
+.project-info h4{font-size:1.1rem;margin-bottom:8px;color:var(--neon-cyan)}
+.project-info p{font-size:0.84rem;color:var(--text-dim);margin-bottom:16px;line-height:1.6}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px}
+.project-tag{
+  font-family:"Courier New",monospace;
+  font-size:0.7rem;padding:3px 10px;
+  border:1px solid rgba(0,240,255,0.2);
+  color:var(--neon-cyan);transition:all .3s;
+}
+.project-card:hover .project-tag{
+  border-color:var(--neon-cyan);
+  box-shadow:0 0 10px rgba(0,240,255,0.3);
+  background:rgba(0,240,255,0.05);
+}
+
+/* ══════ SERVICES ══════ */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+.service-card{
+  background:var(--bg-card);
+  border:1px solid rgba(255,255,255,0.04);
+  padding:36px 28px;text-align:center;
+  transition:all .4s;position:relative;
+}
+.service-card::after{
+  content:'';position:absolute;bottom:0;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon-pink),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.service-card:hover::after{opacity:1}
+.service-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 40px rgba(255,46,147,0.06),0 0 80px rgba(0,240,255,0.04);
+  border-color:rgba(255,46,147,0.15);
+}
+.service-icon{font-size:2.5rem;margin-bottom:20px}
+.service-card h4{font-size:1.05rem;margin-bottom:10px}
+.service-card h4 .cyan{color:var(--neon-cyan)}
+.service-card p{color:var(--text-dim);font-size:0.84rem;line-height:1.6}
+
+/* ══════ CTA ══════ */
+.cta-section{
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(255,46,147,0.06),transparent 70%);
+  pointer-events:none;
+}
+.cta-section h2{font-size:2.6rem}
+.cta-section p{
+  color:var(--text-dim);font-size:1rem;
+  max-width:500px;margin:16px auto 36px;
+}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ══════ FOOTER ══════ */
+footer{
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding:40px 0;
+  text-align:center;
+}
+footer .logo{font-size:1rem;margin-bottom:12px;display:inline-block}
+footer p{
+  color:var(--text-dim);font-size:0.78rem;
+  letter-spacing:1px;
+}
+
+/* ══════ RESPONSIVE ══════ */
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .hero h1{font-size:2rem}
+  h2{font-size:1.7rem}
+  nav{gap:16px}
+  nav a{font-size:0.72rem}
+  .projects-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .workflow-row{flex-direction:column;align-items:center;gap:24px}
+  .workflow-row::before{display:none}
+  .wf-step{max-width:100%}
+}
+@media(max-width:480px){
+  header .container{flex-direction:column;gap:10px}
+  .services-grid{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="container">
+    <a href="#" class="logo">PORT<span class="pink">.</span>FOLIO</a>
+    <nav>
+      <a href="#about">About / 关于</a>
+      <a href="#tech">Stack / 技术栈</a>
+      <a href="#workflow">Workflow / 流程</a>
+      <a href="#projects">Works / 作品</a>
+      <a href="#services">Services / 服务</a>
+      <a href="#contact">Contact / 联系</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="glitch-wrap">
+      <h1 class="glitch" data-text="PORTFOLIO">PORTFOLIO</h1>
+    </div>
+    <p class="hero-subtitle">AI-Generated Content Artist &amp; Workflow Architect</p>
+    <div class="typewriter-box">
+      <span class="tw-cursor">Generative AI / ComfyUI / 视觉创作 / 工作流工程</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Works / 看作品</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch / 联系我</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">// 01 &nbsp; About</div>
+    <h2>Who's Behind the <em>Pixels</em> / 像素背后</h2>
+    <p class="section-sub">An AIGC creator obsessed with turning latent noise into professional-grade imagery.</p>
+
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="avatar-ring">
+          <div class="avatar-inner">🤖</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h3>AIGC Explorer &amp; <span class="cyan">Workflow Engineer</span> / AI 创作者 &amp; 工作流工程师</h3>
+        <p>
+          深耕 ComfyUI 与 Stable Diffusion 生态，擅长构建高精度节点工作流 — 从 G-DinoSam 语义分割到 BrushNet 局部重绘，
+          从 IPAdapter FaceID 换脸到超分辨率管线。追求每一帧输出的摄影级质感。
+        </p>
+        <p>
+          I build pipelines, not one-shot prompts. My workflow-first approach ensures reproducibility, fine-grained control,
+          and production-ready quality for every generation task.
+        </p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Workflows Built</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">12K+</div>
+            <div class="stat-label">Images Generated</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">6GB</div>
+            <div class="stat-label">VRAM Optimized</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TECH STACK ═══════════════ -->
+<section id="tech" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="section-label">// 02 &nbsp; Tech Stack</div>
+    <h2>Toolchain &amp; <em>Capabilities</em> / 工具链与能力</h2>
+    <p class="section-sub">The engines, frameworks, and nodes that power every pixel.</p>
+
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">⚙️</div>
+        <h4>ComfyUI Core</h4>
+        <p>Node-based pipeline orchestration — KSampler, VAE Encode/Decode, advanced conditioning chains.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">KSampler</span>
+          <span class="tech-tag">VAE</span>
+          <span class="tech-tag">CLIP</span>
+          <span class="tech-tag">ControlNet</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🎯</div>
+        <h4>Semantic Segmentation</h4>
+        <p>G-DinoSam precision masking — isolate subjects, backgrounds, and regions for targeted inpainting and compositing.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">G-DinoSam</span>
+          <span class="tech-tag">SAM</span>
+          <span class="tech-tag">GroundingDINO</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🖌️</div>
+        <h4>Inpainting &amp; Local Edit</h4>
+        <p>BrushNet-powered precise local regeneration — fix artifacts, replace elements, refine details with pixel accuracy.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">BrushNet</span>
+          <span class="tech-tag">Inpaint</span>
+          <span class="tech-tag">Outpaint</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">👤</div>
+        <h4>Face Identity &amp; Style Transfer</h4>
+        <p>IPAdapter FaceID for consistent face swapping and identity preservation — cinematic realism without the uncanny valley.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">IPAdapter</span>
+          <span class="tech-tag">FaceID</span>
+          <span class="tech-tag">InstantID</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🔍</div>
+        <h4>Super-Resolution Pipeline</h4>
+        <p>Multi-stage upscaling with artifact removal — transform noisy outputs into crisp, print-ready 4K+ imagery.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Upscale</span>
+          <span class="tech-tag">De-artifact</span>
+          <span class="tech-tag">4K+</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🎨</div>
+        <h4>WebUI Forge</h4>
+        <p>Rapid prototyping and experimentation platform — complementary to ComfyUI for quick iteration and prompt testing.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Forge</span>
+          <span class="tech-tag">SDXL</span>
+          <span class="tech-tag">LoRA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WORKFLOW ═══════════════ -->
+<section id="workflow">
+  <div class="container">
+    <div class="section-label">// 03 &nbsp; Workflow</div>
+    <h2>Creation Pipeline / <em>创作流程</em></h2>
+    <p class="section-sub">From concept to final render — a systematic approach to AI image generation.</p>
+
+    <div class="workflow-row">
+      <div class="wf-step">
+        <div class="wf-dot"></div>
+        <h5>01 — Brief / 需求</h5>
+        <p>Define subject, style, composition, and quality targets</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-dot"></div>
+        <h5>02 — Prompt / 提示词</h5>
+        <p>Craft precise positive &amp; negative prompts with LoRA selection</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-dot"></div>
+        <h5>03 — 节点编排</h5>
+        <p>Build node graph — segmentation, conditioning, IPAdapter chains</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-dot"></div>
+        <h5>04 — 采样渲染</h5>
+        <p>KSampler tuning, multi-pass generation, quality checkpoint</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-dot"></div>
+        <h5>05 — 后处理</h5>
+        <p>Inpaint fixes, face restoration, super-resolution upscale</p>
+      </div>
+      <div class="wf-step">
+        <div class="wf-dot"></div>
+        <h5>06 — 交付</h5>
+        <p>Final QC, format export, metadata documentation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<section id="projects" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="section-label">// 04 &nbsp; Featured Works</div>
+    <h2>Selected Projects / <em>精选作品</em></h2>
+    <p class="section-sub">A curated showcase of AIGC explorations across styles, techniques, and domains.</p>
+
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div class="project-thumb"><span class="emoji">🧬</span></div>
+        <div class="project-info">
+          <h4>Cyber Portrait / 赛博肖像</h4>
+          <p>IPAdapter FaceID + 霓虹光影融合 — 高一致性面部特征保留，赛博朋克视觉风格化。</p>
+          <div class="project-tags">
+            <span class="project-tag">IPAdapter</span>
+            <span class="project-tag">FaceID</span>
+            <span class="project-tag">Neon</span>
+          </div>
+        </div>
+      </div>
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="project-thumb"><span class="emoji">🏙️</span></div>
+        <div class="project-info">
+          <h4>Line-to-3D / 线稿转立体</h4>
+          <p>手绘线稿 → ControlNet Canny → 深度图 → 3D 质感渲染。从草图到产品级视觉。</p>
+          <div class="project-tags">
+            <span class="project-tag">ControlNet</span>
+            <span class="project-tag">Canny</span>
+            <span class="project-tag">Depth</span>
+          </div>
+        </div>
+      </div>
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div class="project-thumb"><span class="emoji">🌌</span></div>
+        <div class="project-info">
+          <h4>Dreamscape Series / 幻境系列</h4>
+          <p>超现实景观生成 — SDXL 大模型 + 自定义 LoRA 混合，每张图迭代 50+ 采样步数。</p>
+          <div class="project-tags">
+            <span class="project-tag">SDXL</span>
+            <span class="project-tag">LoRA</span>
+            <span class="project-tag">Surreal</span>
+          </div>
+        </div>
+      </div>
+      <!-- Project 4 -->
+      <div class="project-card">
+        <div class="project-thumb"><span class="emoji">👗</span></div>
+        <div class="project-info">
+          <h4>Fashion Editorial / 时尚大片</h4>
+          <p>G-DinoSam 分区控制 + BrushNet 局部精修 — 服装质感、光影层次达到商业摄影标准。</p>
+          <div class="project-tags">
+            <span class="project-tag">G-DinoSam</span>
+            <span class="project-tag">BrushNet</span>
+            <span class="project-tag">Fashion</span>
+          </div>
+        </div>
+      </div>
+      <!-- Project 5 -->
+      <div class="project-card">
+        <div class="project-thumb"><span class="emoji">🎬</span></div>
+        <div class="project-info">
+          <h4>Cinematic Stills / 电影感静帧</h4>
+          <p>电影级光影与构图 — 精确提示词工程 + 多模型融合，追求每一帧的叙事张力。</p>
+          <div class="project-tags">
+            <span class="project-tag">Cinematic</span>
+            <span class="project-tag">Multi-Model</span>
+            <span class="project-tag">Prompt Eng</span>
+          </div>
+        </div>
+      </div>
+      <!-- Project 6 -->
+      <div class="project-card">
+        <div class="project-thumb"><span class="emoji">🔮</span></div>
+        <div class="project-info">
+          <h4>AI De-Artifact / 去伪影增强</h4>
+          <p>自研超分去伪影管线 — 6GB VRAM 优化，批量处理人像放大至 4K，消除 AI 生成痕迹。</p>
+          <div class="project-tags">
+            <span class="project-tag">Upscale</span>
+            <span class="project-tag">De-Artifact</span>
+            <span class="project-tag">VRAM 6GB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">// 05 &nbsp; Services</div>
+    <h2>What I Can Do <em>for You</em> / 我能为你做什么</h2>
+    <p class="section-sub">Commission-based AIGC services — from concept to delivery.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔄</div>
+        <h4><span class="cyan">Face Swap</span> / 高精度换脸</h4>
+        <p>IPAdapter FaceID 驱动，保持光影一致性，适合影视、广告、个人写真场景。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✏️</div>
+        <h4><span class="cyan">Sketch→Render</span> / 线稿渲染</h4>
+        <p>手绘线稿转 3D 质感成品，支持产品设计、角色概念、建筑可视化。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🖼️</div>
+        <h4><span class="cyan">Local Inpaint</span> / 局部重绘</h4>
+        <p>BrushNet 精准局部修改 — 换装、背景替换、元素增删，无缝融合。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📐</div>
+        <h4><span class="cyan">4K Upscale</span> / 超分辨率</h4>
+        <p>多级超分管线 + AI 去伪影，小图放大至高清印刷级别，保留细节纹理。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎭</div>
+        <h4><span class="cyan">Style Transfer</span> / 风格迁移</h4>
+        <p>IPAdapter Style + LoRA 组合，将任意图像转换为指定艺术风格。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h4><span class="cyan">Workflow Consulting</span> / 流程咨询</h4>
+        <p>为你的项目定制 ComfyUI 工作流，优化 VRAM 占用，提升出图效率与质量。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA ═══════════════ -->
+<section id="contact" class="cta-section" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="section-label">// 06 &nbsp; Let's Talk</div>
+    <h2>Ready to <em>Create</em>? / 准备开始创作？</h2>
+    <p>Whether it's a single commission or an ongoing collaboration — let's turn latent noise into stunning visuals.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-primary">Start a Project / 开启项目</a>
+      <a href="#" class="btn btn-outline">Follow on Social / 关注我</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="container">
+    <div class="logo">PORT<span class="pink">.</span>FOLIO</div>
+    <p>© 2026 PORTFOLIO — Generated with passion, rendered with precision.</p>
+    <p style="margin-top:6px">Built with ComfyUI · Stable Diffusion · Love for Pixels</p>
+  </div>
+</footer>
+
+</body>
+</html>
